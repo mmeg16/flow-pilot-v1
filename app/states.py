@@ -1,0 +1,24 @@
+from telegram.ext import ConversationHandler
+
+
+(
+    BOOK_NAME,
+    BOOK_PHONE,
+    BOOK_SERVICE,
+    BOOK_DATE,
+    BOOK_TIME,
+    BOOK_NOTES,
+    REQUEST_CATEGORY,
+    REQUEST_DESCRIPTION,
+    REQUEST_URGENCY,
+    REQUEST_LOCATION,
+    REQUEST_CONTACT,
+    REQUEST_NOTES,
+    STATUS_REFERENCE,
+    HANDOFF_NAME,
+    HANDOFF_CONTACT,
+    HANDOFF_REASON,
+) = range(16)
+
+
+END = ConversationHandler.END

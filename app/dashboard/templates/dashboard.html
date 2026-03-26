@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ profile.dashboard_title }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', path='styles.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">{{ profile.business_name }}</p>
+        <h1>{{ profile.dashboard_title }}</h1>
+        <p class="subtitle">{{ profile.dashboard_subtitle }}</p>
+      </div>
+      <div class="hero-note">
+        <span class="pill">Telegram Intake</span>
+        <span class="pill">SQLite Source of Truth</span>
+        <span class="pill">Google Sheets Sync</span>
+      </div>
+    </section>
+
+    <section class="kpi-grid">
+      {% for item in payload.kpis %}
+      <article class="kpi-card">
+        <p class="kpi-label">{{ item.label }}</p>
+        <p class="kpi-value">{{ item.value }}</p>
+      </article>
+      {% endfor %}
+    </section>
+
+    <section class="chart-grid">
+      <article class="panel chart-panel">
+        <div class="panel-header">
+          <h2>Operational Status Mix</h2>
+          <p>Current distribution across all tracked records.</p>
+        </div>
+        <canvas id="statusChart"></canvas>
+      </article>
+      <article class="panel chart-panel">
+        <div class="panel-header">
+          <h2>Top Request Categories</h2>
+          <p>Most common service lines, intake categories, and follow-up types.</p>
+        </div>
+        <canvas id="categoryChart"></canvas>
+      </article>
+    </section>
+
+    <section class="chart-grid chart-grid-secondary">
+      <article class="panel chart-panel">
+        <div class="panel-header">
+          <h2>Urgency Mix</h2>
+          <p>Priority breakdown for incoming service requests.</p>
+        </div>
+        <canvas id="urgencyChart"></canvas>
+      </article>
+      <article class="panel chart-panel">
+        <div class="panel-header">
+          <h2>Submission Trend</h2>
+          <p>Recent intake volume from the local operations database.</p>
+        </div>
+        <canvas id="dailyChart"></canvas>
+      </article>
+    </section>
+
+    <section class="panel table-panel">
+      <div class="panel-header">
+        <h2>Recent Operations Queue</h2>
+        <p>Latest records moving through intake, review, and follow-up.</p>
+      </div>
+      <div class="table-wrap">
+        {% if payload.recent_submissions %}
+        <table>
+          <thead>
+            <tr>
+              <th>Logged At</th>
+              <th>Record Type</th>
+              <th>Reference ID</th>
+              <th>Customer</th>
+              <th>Category / Service</th>
+              <th>Urgency</th>
+              <th>Current Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in payload.recent_submissions %}
+            <tr>
+              <td>{{ item.created_at }}</td>
+              <td>{{ item.type }}</td>
+              <td class="mono">{{ item.reference_id }}</td>
+              <td>{{ item.customer_name }}</td>
+              <td>{{ item.category_service }}</td>
+              <td>{{ item.urgency }}</td>
+              <td><span class="status-chip">{{ item.status }}</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state">
+          <p class="empty-title">No operations records yet</p>
+          <p class="empty-copy">New bookings, service requests, and human follow-ups will appear here automatically.</p>
+        </div>
+        {% endif %}
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+  <script>
+    const statusChart = {{ status_chart | safe }};
+    const categoryChart = {{ category_chart | safe }};
+    const urgencyChart = {{ urgency_chart | safe }};
+    const dailyChart = {{ daily_chart | safe }};
+
+    const axisColor = "#95a2bf";
+    const gridColor = "rgba(149, 162, 191, 0.12)";
+
+    Chart.defaults.color = axisColor;
+    Chart.defaults.borderColor = gridColor;
+    Chart.defaults.font.family = "Space Grotesk, sans-serif";
+
+    function buildBarChart(id, data, colors, horizontal = false) {
+      new Chart(document.getElementById(id), {
+        type: "bar",
+        data: {
+          labels: data.labels,
+          datasets: [{
+            data: data.values,
+            borderRadius: 10,
+            backgroundColor: colors
+          }]
+        },
+        options: {
+          indexAxis: horizontal ? "y" : "x",
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { color: gridColor } },
+            y: { grid: { color: gridColor }, beginAtZero: true }
+          }
+        }
+      });
+    }
+
+    new Chart(document.getElementById("statusChart"), {
+      type: "doughnut",
+      data: {
+        labels: statusChart.labels,
+        datasets: [{
+          data: statusChart.values,
+          backgroundColor: ["#1dd3b0", "#5b8cff", "#ffbf69", "#ff7a90", "#7f5af0", "#8892b0"],
+          borderWidth: 0
+        }]
+      },
+      options: {
+        maintainAspectRatio: false,
+        cutout: "68%",
+        plugins: { legend: { position: "bottom" } }
+      }
+    });
+
+    buildBarChart("categoryChart", categoryChart, "#5b8cff", true);
+    buildBarChart("urgencyChart", urgencyChart, ["#70e000", "#ffca3a", "#ff924c", "#ff4d6d"]);
+
+    new Chart(document.getElementById("dailyChart"), {
+      type: "line",
+      data: {
+        labels: dailyChart.labels,
+        datasets: [{
+          data: dailyChart.values,
+          fill: true,
+          tension: 0.35,
+          borderColor: "#1dd3b0",
+          backgroundColor: "rgba(29, 211, 176, 0.16)",
+          pointBackgroundColor: "#1dd3b0",
+          pointRadius: 4
+        }]
+      },
+      options: {
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { color: gridColor } },
+          y: { grid: { color: gridColor }, beginAtZero: true, ticks: { precision: 0 } }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+{
+  "bookings": [
+    {
+      "reference_id": "BKG-2026-0005",
+      "full_name": "Maya Hassan",
+      "phone_number": "+201000000001",
+      "service_type": "Consultation Session",
+      "preferred_date": "22 Mar 2026",
+      "preferred_time": "11:00 AM",
+      "notes": "Needs a scope review before confirming.",
+      "status": "Confirmed"
+    },
+    {
+      "reference_id": "BKG-2026-0006",
+      "full_name": "Omar Saleh",
+      "phone_number": "+201000000002",
+      "service_type": "On-Site Visit",
+      "preferred_date": "23 Mar 2026",
+      "preferred_time": "02:30 PM",
+      "notes": "Office access is available after 2 PM.",
+      "status": "Received"
+    }
+  ],
+  "service_requests": [
+    {
+      "reference_id": "SRV-2026-0010",
+      "category": "Technical Issue",
+      "description": "The office network cabinet is showing repeated faults and needs a technician visit.",
+      "urgency": "High",
+      "location": "Nasr City, Cairo",
+      "contact_details": "operations@northstar.example | +201000000003",
+      "notes": "Issue started this morning and affects multiple staff members.",
+      "status": "Under Review"
+    },
+    {
+      "reference_id": "SRV-2026-0011",
+      "category": "New Service Request",
+      "description": "Need a monthly support arrangement for a growing service desk team.",
+      "urgency": "Medium",
+      "location": "6th of October",
+      "contact_details": "sara@orbit.example | +201000000004",
+      "notes": "Looking for a proposal and onboarding timeline.",
+      "status": "Received"
+    }
+  ],
+  "handoff_requests": [
+    {
+      "reference_id": "HOF-2026-0002",
+      "full_name": "Hany Adel",
+      "contact_details": "+201000000005",
+      "reason": "Needs pricing clarification before approving an installation visit.",
+      "status": "Open"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "business_name": "Flow Pilot v1",
+  "tagline": "A Telegram-based operations intake demo for service businesses.",
+  "welcome_title": "Smart operations intake",
+  "welcome_subtitle": "Bookings, service requests, support, status tracking, and human follow-up in one premium workflow.",
+  "booking_intro_title": "Book a Service",
+  "request_intro_title": "Make a Request",
+  "dashboard_title": "Flow Pilot v1 Dashboard",
+  "dashboard_subtitle": "Operational visibility across bookings, service requests, handoffs, and follow-up activity.",
+  "support_contact_label": "Best contact for follow-up",
+  "admin_followup_label": "Operations team follow-up",
+  "service_types": [
+    "Consultation Session",
+    "On-Site Visit",
+    "Installation Appointment",
+    "Technical Support Session",
+    "Priority Assistance"
+  ],
+  "request_categories": [
+    "General Inquiry",
+    "New Service Request",
+    "Technical Issue",
+    "Follow-Up Needed",
+    "Urgent Support"
+  ],
+  "urgency_levels": [
+    "Low",
+    "Medium",
+    "High",
+    "Urgent"
+  ],
+  "statuses": [
+    "Received",
+    "Under Review",
+    "Confirmed",
+    "In Progress",
+    "Completed"
+  ],
+  "handoff_statuses": [
+    "Open",
+    "Closed"
+  ],
+  "faq_items": [
+    {
+      "key": "hours",
+      "label": "Working Hours",
+      "title": "Working Hours",
+      "body": "Client operations are available 9:00 AM to 7:00 PM, Saturday through Thursday. Requests submitted outside business hours are still recorded immediately for follow-up."
+    },
+    {
+      "key": "pricing",
+      "label": "Pricing",
+      "title": "Pricing Policy",
+      "body": "Pricing depends on service scope, location, and urgency. Most clients receive a confirmed quote after review. If needed, the bot can log a pricing request for the team."
+    },
+    {
+      "key": "response_time",
+      "label": "Response Time",
+      "title": "Support Response Times",
+      "body": "Standard inquiries are usually reviewed within 30 to 90 minutes during business hours. Priority and urgent cases are escalated faster."
+    },
+    {
+      "key": "coverage",
+      "label": "Coverage Area",
+      "title": "Service Coverage",
+      "body": "The system supports city-wide service coverage with extended support for nearby zones and business accounts."
+    },
+    {
+      "key": "cancellation",
+      "label": "Cancellation",
+      "title": "Cancellation Policy",
+      "body": "Appointments can usually be rescheduled or cancelled with advance notice. Clients can share their reference ID for the next step."
+    },
+    {
+      "key": "payment",
+      "label": "Payment Methods",
+      "title": "Payment Methods",
+      "body": "Supported payment methods can include cash, bank transfer, card payments, and approved invoicing arrangements for business clients."
+    }
+  ]
+}
